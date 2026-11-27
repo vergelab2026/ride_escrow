@@ -22,4 +22,13 @@ pub mod ride_escrow {
     pub fn increment(ctx: Context<Increment>) -> Result<()> {
         crate::instructions::increment::handle_increment(ctx)
     }
+
+    pub fn deposit_fare(
+        ctx: Context<DepositFare>,
+        ride_id: u64,
+        amount: u64,
+        operator: Pubkey,
+    ) -> Result<()> {
+        crate::instructions::deposit_fare::handle_deposit_fare(ctx, ride_id, amount, operator)
+    }
 }
