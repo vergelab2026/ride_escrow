@@ -14,15 +14,6 @@ declare_id!("DgCuGpHmmm3N2w6JK93umC4vGxewTiEf5q6CksCUJadK");
 #[program]
 pub mod ride_escrow {
     use super::*;
-
-    pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
-        crate::instructions::initialize::handle_initialize(ctx)
-    }
-
-    pub fn increment(ctx: Context<Increment>) -> Result<()> {
-        crate::instructions::increment::handle_increment(ctx)
-    }
-
     pub fn deposit_fare(
         ctx: Context<DepositFare>,
         ride_id: u64,

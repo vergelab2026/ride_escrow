@@ -2,10 +2,8 @@ use anchor_lang::prelude::*;
 
 #[error_code]
 pub enum ErrorCode {
-    #[msg("Only the counter authority can update this counter")]
+    #[msg("Only the rider or operator of this ride can do this")]
     Unauthorized,
-    #[msg("Counter has reached the maximum value")]
-    CounterOverflow,
     #[msg("Deposit amount must be greater than zero")]
     ZeroAmount,
     #[msg("Deposit amount exceeds the 1 SOL limit")]
