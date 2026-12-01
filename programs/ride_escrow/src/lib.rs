@@ -22,4 +22,7 @@ pub mod ride_escrow {
     ) -> Result<()> {
         crate::instructions::deposit_fare::handle_deposit_fare(ctx, ride_id, amount, operator)
     }
+pub fn settle_fare(ctx: Context<SettleFare>, final_fare: u64) -> Result<()> {
+    crate::instructions::settle_fare::handle_settle_fare(ctx, final_fare)
+}    
 }
