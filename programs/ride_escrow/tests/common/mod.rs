@@ -4,7 +4,7 @@
 
 pub use {
     anchor_lang::{
-        prelude::Pubkey,
+        prelude::{Clock, Pubkey},
         solana_program::{instruction::Instruction, system_program},
         AccountDeserialize, InstructionData, ToAccountMetas,
     },
@@ -105,6 +105,32 @@ pub fn settle_fare(
         . to_account_metas(None),
     );
     send(svm, instruction, operator)
+}
+
+// claim_timeout_refund を１回送る（Signerが署名。rideはride_ownerの乗車）
+pub fn claim_timeout_refund(
+    svm: &mut LiteSVM,
+    signer: &Keypair,
+    ride_owner: Pubkey,
+    ride_id: u64,
+) ->bool {
+    let instruction = Instruction::new_with_bytes(
+        ride_escrow::id(),
+        &ride_escrow::instruction::ClaimTimeoutRefund{}.data(),
+        ride_escrow::accounts::ClaimTimeoutRefund{
+            rider: signer.pubkey(),
+            ride: ride_pda(&ride_owner, ride_id),
+        }
+        .to_account_metas(None),
+    );
+    send(svm, instruction, signer)
+}
+
+// テストの中の時計をseconds秒進める
+pub fn advance_clock(svm: &mut LiteSVM, seconds: i64){
+    let mut clock: Clock = svm.get_sysvar();
+    clock.unix_timestamp += seconds;
+    svm.set_sysvar(&clock);
 }
 
 // Ride アカウントの中身を読む
