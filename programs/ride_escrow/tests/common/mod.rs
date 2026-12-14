@@ -144,3 +144,17 @@ pub fn read_ride(svm: &LiteSVM, ride: &Pubkey) -> ride_escrow::state::Ride {
 pub fn balance(svm: &LiteSVM, who: &Pubkey) -> u64 {
     svm.get_balance(who).unwrap()
 }
+
+// cancel_rideを1回送る（signerが署名。rideはride_ownerの乗車）
+pub fn cancel_ride(svm: &mut LiteSVM, signer: &Keypair, ride_owner: Pubkey, ride_id: u64) -> bool{
+    let instruction = Instruction::new_with_bytes(
+        ride_escrow::id(),
+        &ride_escrow::instruction::CancelRide{}.data(),
+        ride_escrow::accounts::CancelRide{
+            rider: signer.pubkey(),
+            ride: ride_pda(&ride_owner, ride_id),
+        }
+        .to_account_metas(None),
+    );
+    send(svm, instruction, signer)
+}

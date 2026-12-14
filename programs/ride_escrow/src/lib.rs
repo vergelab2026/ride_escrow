@@ -29,4 +29,7 @@ pub fn settle_fare(ctx: Context<SettleFare>, final_fare: u64) -> Result<()> {
 pub fn claim_timeout_refund(ctx: Context<ClaimTimeoutRefund>) -> Result<()>{
     crate::instructions::claim_timeout_refund::handle_claim_timeout_refund(ctx)
 }
+pub fn cancel_ride(ctx: Context<CancelRide>) -> Result<()>{
+    crate::instructions::cancel_ride::handle_cancel_ride(ctx)
+}
 }
